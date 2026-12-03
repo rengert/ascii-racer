@@ -2,6 +2,11 @@ name: Global build & lint & test
 
 on: [push]
 
+# Ältere Läufe desselben PRs/Branches abbrechen, sobald ein neuer Push kommt
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
